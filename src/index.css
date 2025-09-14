@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes matrix-rain {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+.matrix-bg {
+  background: linear-gradient(180deg, 
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 20, 0, 0.95) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.matrix-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAASElEQVQIW2NkYGBgqK6u/s/AwMDIwMDwH4jPnz/PAMcMjIwM/8E0CPwH0WCaEUwD1YAkQDRYDUgCRIPVgCRANFgNSAJEg9UAAMl7FvUgDHkkAAAAAElFTkSuQmCC");
+  opacity: 0.3;
+  animation: matrix-rain 20s linear infinite;
+  pointer-events: none;
+}
+
+.matrix-card {
+  background: rgba(0, 20, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.matrix-input {
+  background: rgba(0, 20, 0, 0.6);
+  border-color: rgba(0, 255, 0, 0.3);
+  color: #00ff00;
+}
+
+.matrix-input:focus {
+  border-color: #00ff00;
+  box-shadow: 0 0 0 2px rgba(0, 255, 0, 0.2);
+}
+
+.matrix-slider {
+  -webkit-appearance: none;
+  height: 2px;
+  background: rgba(0, 255, 0, 0.3);
+}
+
+.matrix-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #00ff00;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.matrix-glow {
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
